@@ -76,20 +76,20 @@ Invoke-Step 'Clearing notebook staging (docs/notebooks/)' { uv run python build_
 #    that site's product registry). Until they are added the step is skipped
 #    with a notice; once they exist it behaves exactly as in CH-LAE.
 $dashboardBuilders = @(
-    'workflow/90_DATASET_OVERVIEW/build_meteo_dashboard.py',
-    'workflow/90_DATASET_OVERVIEW/build_calendar_explorer.py'
+    'workflow/90_OVERVIEW/build_meteo_dashboard.py',
+    'workflow/90_OVERVIEW/build_calendar_explorer.py'
 )
 if (-not $NoDashboards -and -not ($dashboardBuilders | Where-Object { Test-Path $_ })) {
-    Write-Host '==> No dashboard builders in workflow/90_DATASET_OVERVIEW/ yet; skipping dashboards' -ForegroundColor Yellow
+    Write-Host '==> No dashboard builders in workflow/90_OVERVIEW/ yet; skipping dashboards' -ForegroundColor Yellow
     $NoDashboards = $true
 }
 if (-not $NoDashboards) {
     Invoke-Step 'Building meteo dashboards (-> docs/_build/html/dashboards/)' {
-        uv run python workflow/90_DATASET_OVERVIEW/build_meteo_dashboard.py `
+        uv run python workflow/90_OVERVIEW/build_meteo_dashboard.py `
             --all --outdir docs/_build/html/dashboards
     }
     Invoke-Step 'Building calendar explorer (-> docs/_build/html/dashboards/)' {
-        uv run python workflow/90_DATASET_OVERVIEW/build_calendar_explorer.py `
+        uv run python workflow/90_OVERVIEW/build_calendar_explorer.py `
             --outdir docs/_build/html/dashboards
     }
 } else {
