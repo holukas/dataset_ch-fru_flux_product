@@ -71,10 +71,14 @@ archived 2021-2025 notebooks in `workflow/_archive/10_METEO/`.
 
 ## 5. Next steps
 
-1. Port the meteo stage, following the CH-LAE `workflow/10_METEO/` structure.
+1. Meteo screening to September 2026 (`workflow/10_METEO/20_SCREENING/`): `TA`,
+   `RH` and `SW_IN` started; the other variables follow.
+2. Port the meteo products, following the CH-LAE `workflow/10_METEO/` structure.
+3. Level-0 and Level-1 runs for `IRGA75`, with the EddyPro output in
+   `00_DATA/` of the external data folder.
 
 
 ## 6. Open questions
 
-- Which gas analysers ran at CH-FRU, and over which periods? This decides whether
-  the stages need per-instrument subfolders.
+- Over which periods did the `IRGA75` (LI-7500) run, and is a self-heating
+  correction needed? The stages are set up with one `IRGA75/` subfolder each.
