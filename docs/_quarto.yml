@@ -118,6 +118,9 @@ format:
     # Wide-table handling + minor tweaks (see styles.css).
     css: styles.css
     toc: true
+    # Four levels, so the `####` plot and table headings of the notebooks
+    # appear in the "On this page" sidebar (see Notebook headings in CLAUDE.md).
+    toc-depth: 4
     # Click any image to open it enlarged in a lightbox overlay.
     lightbox: auto
     # Relocate the "Modified" date and the light/dark toggle into the right

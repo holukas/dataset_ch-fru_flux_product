@@ -44,6 +44,11 @@ the docs content and the site mark. CH-LAE's
   sits at the root rather than in `docs/` because Quarto would publish it; settled
   sections move to `docs/Overview.md` and `docs/Variables.md` and are deleted
   from `PLAN.md`, so the two never state the same thing twice.
+- `ROADMAP.md` — features and corrections planned for flux product releases
+  after the current one, and what waits for outside data. Each entry points to the
+  `PLAN.md` item that holds the background; the work for the current release stays
+  in `PLAN.md`. An entry leaves the file once it is scheduled. Also at the root,
+  for the same reason.
 
 ## Where the detailed guidance lives
 
@@ -51,7 +56,7 @@ The bulk of this project's conventions are scoped to one part of the tree and
 live in a `CLAUDE.md` beside the work, so they load when that area is opened
 rather than in every session. Read the relevant one before working there.
 
-- `workflow/00_L0_checks/CLAUDE.md` — Level-0 preliminary flux calculation.
+- `workflow/00_L0_CHECKS/CLAUDE.md` — Level-0 preliminary flux calculation.
 - `workflow/10_METEO/CLAUDE.md` — the meteo stage and its three substages.
 - `.claude/rules/docs.md` — the Quarto website: build mechanics, notebook
   staging, markup conventions, and how the narrative and per-variable pages are
@@ -77,24 +82,44 @@ separate, untracked folder** (not in git — too heavy):
 (The `notebooks\` folder beside it holds the outputs of the archived notebooks.)
 
 The two `workflow/` trees are **kept mirrored 1:1** — same stage folders, same
-instrument subfolders.
+`IRGA75/` instrument subfolders.
 
 - **Numbering:** a data file carries the **same numeric prefix and relative path
   as the notebook/script that produces it**. Code vs data is told apart by which
   tree it is in, not by the number. (There is no odd/even offset.)
-- **Instruments:** where a stage processes more than one gas analyser, split into
-  one subfolder per analyser on both sides (CH-LAE uses `IRGA72/`/`IRGA75/`).
-- **Filenames:** no spaces, no `+` (use `_and_`).
+- **Instruments:** CH-FRU has one gas analyser, `IRGA75` (the open-path LI-7500).
+  The stages that process fluxes still keep it in an `IRGA75/` subfolder on both
+  sides, so the layout matches CH-LAE, which has `IRGA72/` and `IRGA75/`.
+- **Filenames:** no spaces. `+` is allowed (e.g. `2017_1+2` for a run over two setup
+  periods). A year that is not complete is written with its last month, as in
+  CH-LAE: `TA_T1_2_1_2026.09`.
 - **Figures stay in the repo** (`docs/images/` for published figures, a
   `figures/` subfolder under the relevant `workflow/` stage for working plots);
   only heavy data (`*.parquet`/`*.csv`/`*.pkl`) goes to the external data folder.
-- Raw inputs (`0_data/`) and `tests/` outputs live only in the external data
-  folder and are gitignored.
+- **Every plot shown in the docs is drawn by a notebook**, never by a script or by
+  hand (the CH-LAE rule). The notebooks live in `workflow/95_DOCS_FIGURES/`, one
+  per docs page, named after the page (`L3.1_STORAGE_DRIFT.ipynb` serves
+  `docs/L3.1.md`). Each shows the figure inline under its `📊 Plot:` heading and
+  saves the same figure to `docs/images/`, and the figure caption on the page links
+  the notebook (`notebooks/95_DOCS_FIGURES/<name>.html`). A notebook elsewhere in
+  `workflow/` that already draws the figure may save it instead; the caption then
+  links that notebook. Photos and screenshots are exempt. The folder has no mirror
+  in the data tree, because it writes no data.
+- Raw inputs and `tests/` outputs live only in the external data folder and are
+  gitignored. `workflow/00_DATA/` in the external folder holds the files that no
+  notebook produces: the EddyPro output of the Level-0 and Level-1 runs, and the
+  EddyPro project and metadata files of every Level-1 run
+  (`00_DATA/EDDYPRO_SETTINGS/IRGA75`).
 - **The external data folder cannot be assumed present.** Where a notebook depends
   on a value that lives there — a calibration constant, a date — declare the value
   in the notebook with its source file named, use that declaration everywhere
   downstream, and let the external file only **verify** it, behind an availability
   guard. Results must never depend on whether the folder happened to be there.
+- **Stages are split per instrument where they process fluxes.** `00_L0_CHECKS/`,
+  `20_L1_FLUXES/` and `30_FLUX_POST-PROCESSING_CHAIN/` each have `IRGA75/`. The
+  last notebook of a stage or instrument folder is numbered `99` and writes the
+  file the next stage reads. `IRGA75` fluxes without the self-heating correction
+  carry `noSHC` in their names. `80_FINALIZE/` collects everything into one file.
 
 ## Writing register
 
@@ -108,6 +133,18 @@ instrument subfolders.
   markdown, since the notebooks render as site pages too. Direct imperatives
   addressed to the reader (`Filter on the flag before …`) are fine and are not
   what this rules out.
+
+## Notebook headings
+
+- **Every plot and every table gets its own subheading**, so a reader can jump
+  to it from the page's table of contents: `📊 Plot: <what it shows>` for a
+  figure, `📋 Table: <what it shows>` for a table, one level below the section
+  it sits in and never deeper than `####`, which is the depth the site's
+  "On this page" sidebar lists (`toc-depth: 4` in `docs/_quarto.yml`). A code cell
+  that produces two of them is split so each has its heading. A helper that always
+  draws a figure and prints a table together gets one `📊 📋 Plot and table:`
+  heading. This is in addition to the caption that `figcap()`/`tabcap()` writes,
+  not instead of it.
 
 ## Hard rules
 

@@ -41,11 +41,16 @@ and the two are developed in parallel.
 
 | Stage | Purpose |
 | --- | --- |
-| `00_L0_checks/` | Level-0 preliminary flux calculation and its checks. |
+| `00_L0_CHECKS/` | Level-0 preliminary flux calculation: merge the EddyPro per-setup-period runs, then check fluxes, wind direction and time lags. |
 | `10_METEO/` | Meteo, in three substages — `10_REFERENCE/` (external reference series), `20_SCREENING/` (per-variable, per-sensor stepwise screening), `30_PRODUCTS/` (one product notebook per variable, joined into one merged file) — plus `40_EXPORTS/`. |
-| `20_MERGE_DATA/` | Merge Level-1 fluxes with the meteo product. |
-| `30_FLUX_PROCESSING_CHAIN/` | The flux processing chain from Level-2 to Level-4.2. |
-| `90_DATASET_OVERVIEW/` | Dataset-wide overview notebooks and the generators for standalone HTML products. |
+| `20_L1_FLUXES/` | Merge the Level-1 EddyPro runs in one `99_` notebook. |
+| `30_FLUX_POST-PROCESSING_CHAIN/` | The flux post-processing from Level-2 to Level-4.2, merged by a `99_` notebook. |
+| `80_FINALIZE/` | Collects the Level-1 fluxes, the meteo products and the flux post-processing into one file, from which the release datasets are cut. |
+| `90_OVERVIEW/` | Dataset-wide overview notebooks and the generators for standalone HTML products. |
+| `95_DOCS_FIGURES/` | One notebook per docs page that draws the figures shown on it. |
+
+The three flux stages (`00`, `20`, `30`) keep the gas analyser, `IRGA75` (the
+open-path LI-7500), in its own subfolder, as CH-LAE does for its two analysers.
 
 ### Data files live outside this repository
 
@@ -121,7 +126,7 @@ uv run python build_notebooks.py && uv run quarto render docs && uv run python b
 ## Conventions
 
 - [`CLAUDE.md`](CLAUDE.md) — repository-wide rules, layout and writing register.
-- [`workflow/00_L0_checks/CLAUDE.md`](workflow/00_L0_checks/CLAUDE.md) and
+- [`workflow/00_L0_CHECKS/CLAUDE.md`](workflow/00_L0_CHECKS/CLAUDE.md) and
   [`workflow/10_METEO/CLAUDE.md`](workflow/10_METEO/CLAUDE.md) — stage guidance.
 - `.claude/rules/docs.md` — the Quarto website: build mechanics, notebook
   staging, markup conventions, and how the pages are organized. The `.claude/`
