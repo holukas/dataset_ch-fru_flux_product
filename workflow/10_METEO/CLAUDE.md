@@ -17,7 +17,9 @@ have no dependency order carries no numbers at all.
 - **`10_REFERENCE/`** — external reference data, one notebook per station,
   written to files.
 - **`20_SCREENING/`** — quality screening of the site's own measurements, one
-  subfolder per variable, one notebook per sensor and era. Reads the raw record
+  subfolder per variable (`TA/`, `RH/`, `SW_IN/`, …), one notebook per sensor and
+  era, named `<field>_<years>` with a part year written with its last month
+  (`TA_T1_2_1_2026.09`). Reads the raw record
   from InfluxDB and writes the screened 30MIN series back as
   `meteoscreening_diive`.
 - **`30_PRODUCTS/`** — one notebook per meteo variable, numbered in dependency
