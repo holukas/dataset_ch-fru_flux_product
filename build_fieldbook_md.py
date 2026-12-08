@@ -55,10 +55,11 @@ LEGACY_MARKER = "Additional old fieldbook entries"
 # character and as the raw C1 control, and only one of those is spellable in a source file.
 MOJIBAKE_RX = re.compile(r"[ÃâÂ][\x80-ſ]{1,2}")
 
-# The record writes a name in lower case now and then (a first name in the middle of a sentence), so
-# redaction gets a second, case-insensitive pass. It runs on the longer surface forms only: the
-# map holds four-letter ones that are ordinary words once lowercased, and a case-insensitive pass
-# over those would eat the prose. A few longer forms are ordinary German words as well - they are
+# The record writes a name in lower case now and then (a first name in the middle of a sentence,
+# say), so redaction gets a second, case-insensitive pass. It runs on the longer surface forms
+# only: the map holds four-letter ones that are ordinary words once lowercased, and a
+# case-insensitive pass over those would eat the prose. A few longer forms are ordinary German
+# words as well - they are
 # listed in a file beside the map, since naming them here would put a real surname in this
 # repository, which is the thing the map exists to prevent.
 CI_MIN_LEN = 5
@@ -199,8 +200,8 @@ def wide_name_candidates(texts, export: pd.DataFrame, allow_path: Path, report: 
 # ---------------------------------------------------------------------------------------------
 # credentials and network configuration
 # ---------------------------------------------------------------------------------------------
-# The CH-LAE copy of this script also lists that site's acquisition account; add the CH-FRU
-# one here once the first export has been read.
+# Generic accounts only. Do not add the CH-FRU acquisition account here: this file is public.
+# Once the first export has been read, load it from a file beside the map, as CH-LAE does.
 ACCOUNTS = ("root", "admin")
 CRED_CONTEXT = re.compile(r"(?i)\b(ssh|login|user\s?name|user|account|nas)\b")
 
