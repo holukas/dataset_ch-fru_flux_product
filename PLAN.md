@@ -4,7 +4,8 @@ Working document: what the CH-FRU flux product is to contain, what exists today,
 and what is still missing. It is the place to look when picking up the work again.
 
 It lives at the repository root rather than in `docs/` because Quarto renders
-every `.md` under `docs/` onto the public website, and this file is internal.
+every `.md` under `docs/` onto the public website, and this file is a working
+document rather than part of the site.
 When a section here settles it moves to the site — the variable inventory to
 `docs/Variables.md`, the scope and coverage summary to `docs/Overview.md` — and
 is deleted from this file so the two cannot drift apart.
